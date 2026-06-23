@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.*;
 import java.security.Principal;
 import java.util.List;
 
+@CrossOrigin(origins = "http://localhost:4200")
 @RestController
 @RequestMapping("/api/reports")
 @RequiredArgsConstructor
@@ -60,6 +61,16 @@ public class ExpenseReportController {
             @RequestParam Double threshold) {
 
         List<ExpenseReport> reports = expenseReportService.getHighAmountPendingReports(threshold);
+        return ResponseEntity.ok(reports);
+    }
+
+    // 📥 Endpoint di test con stampa diagnostica nel terminale (Doppione rimosso!)
+    @GetMapping
+    public ResponseEntity<List<ExpenseReport>> getAllMyReports(Principal principal) {
+        System.out.println("--- DIAGNOSTICA BACKEND ---");
+        System.out.println("Utente connesso riconosciuto: " + (principal != null ? principal.getName() : "NESSUNO"));
+
+        List<ExpenseReport> reports = expenseReportService.getReportsByUser(principal.getName());
         return ResponseEntity.ok(reports);
     }
 }

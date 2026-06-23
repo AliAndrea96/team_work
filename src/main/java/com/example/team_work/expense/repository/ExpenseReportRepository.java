@@ -15,4 +15,6 @@ public interface ExpenseReportRepository extends JpaRepository<ExpenseReport, Lo
             "GROUP BY r " +
             "HAVING SUM(i.amount) > :threshold")
     List<ExpenseReport> findPendingReportsExceedingAmount(@Param("threshold") Double threshold);
+
+    List<ExpenseReport> findByUserUsername(String username);
 }

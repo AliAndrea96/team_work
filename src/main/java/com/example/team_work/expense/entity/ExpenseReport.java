@@ -17,16 +17,19 @@ public class ExpenseReport {
     private Long id;
 
     @NotBlank(message = "The report title cannot be empty")
-    private String title; // Tradotto da titoloTrasferta
+    @Column(name = "titolo_trasferta", nullable = false) // 💾 Allineato al database Postgres
+    private String title;
 
     @Enumerated(EnumType.STRING)
-    private ReportStatus status; // Tradotto da stato
+    @Column(name = "stato") // 💾 Allineato al database Postgres
+    private ReportStatus status;
 
     @ManyToOne
     @JoinColumn(name = "user_id")
     private User user;
 
-    private LocalDateTime createdAt; // Tradotto da dataCreazione
+    @Column(name = "data_creazione") // 💾 Allineato al database Postgres
+    private LocalDateTime createdAt;
 
     @OneToMany(mappedBy = "expenseReport", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ExpenseItem> items;

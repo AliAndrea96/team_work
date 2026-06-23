@@ -27,9 +27,23 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
+                .cors(cors -> cors.configurationSource(request -> {
+                    var config = new org.springframework.web.cors.CorsConfiguration();
+                    config.setAllowedOrigins(java.util.List.of("http://localhost:4200"));
+                    config.setAllowedMethods(java.util.List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+                    config.setAllowedHeaders(java.util.List.of("*"));
+                    config.setAllowCredentials(true);
+                    return config;
+                }))
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
+                        // 🔓 1. Rotte di autenticazione libere a tutti per Login e Registrazione
                         .requestMatchers("/api/auth/**").permitAll()
+
+                        // 🔒 2. Le note spese sono accessibili da chiunque sia correttamente loggato
+                        .requestMatchers("/api/reports/**").authenticated()
+
+                        // 🔒 3. Qualsiasi altra richiesta nel sistema richiede l'autenticazione
                         .anyRequest().authenticated()
                 )
                 .sessionManagement(session -> session

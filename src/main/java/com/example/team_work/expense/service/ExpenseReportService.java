@@ -58,4 +58,9 @@ public class ExpenseReportService {
         report.setUser(user);
         return expenseReportRepository.save(report);
     }
+
+    public List<ExpenseReport> getReportsByUser(String username) {
+        return expenseReportRepository.findByUserUsername(username);
+    }
+
 }
