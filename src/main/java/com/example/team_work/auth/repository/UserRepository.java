@@ -1,6 +1,6 @@
-package com.example.team_work.repository;
+package com.example.team_work.auth.repository;
 
-import com.example.team_work.entity.User;
+import com.example.team_work.auth.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.Optional;
 

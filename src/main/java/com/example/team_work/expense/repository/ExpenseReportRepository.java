@@ -1,6 +1,6 @@
-package com.example.team_work.repository;
+package com.example.team_work.expense.repository;
 
-import com.example.team_work.entity.ExpenseReport;
+import com.example.team_work.expense.entity.ExpenseReport;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -11,8 +11,8 @@ import java.util.List;
 public interface ExpenseReportRepository extends JpaRepository<ExpenseReport, Long> {
 
     @Query("SELECT r FROM ExpenseReport r JOIN r.items i " +
-            "WHERE r.stato = com.example.team_work.entity.ReportStatus.PENDING " +
+            "WHERE r.status = com.example.team_work.expense.entity.ReportStatus.PENDING " +
             "GROUP BY r " +
-            "HAVING SUM(i.importo) > :soglia")
-    List<ExpenseReport> findPendingReportsExceedingAmount(@Param("soglia") Double soglia);
+            "HAVING SUM(i.amount) > :threshold")
+    List<ExpenseReport> findPendingReportsExceedingAmount(@Param("threshold") Double threshold);
 }

@@ -1,6 +1,6 @@
-package com.example.team_work.config;
+package com.example.team_work.auth.config;
 
-import com.example.team_work.service.CustomUserDetailsService;
+import com.example.team_work.auth.service.CustomUserDetailsService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

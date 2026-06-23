@@ -1,5 +1,6 @@
-package com.example.team_work.entity;
+package com.example.team_work.expense.entity;
 
+import com.example.team_work.auth.entity.User;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
@@ -15,25 +16,24 @@ public class ExpenseReport {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank(message = "Il titolo della trasferta non può essere vuoto")
-    private String titoloTrasferta;
+    @NotBlank(message = "The report title cannot be empty")
+    private String title; // Tradotto da titoloTrasferta
 
     @Enumerated(EnumType.STRING)
-    private ReportStatus stato;
+    private ReportStatus status; // Tradotto da stato
 
     @ManyToOne
     @JoinColumn(name = "user_id")
     private User user;
 
-    private LocalDateTime dataCreazione;
+    private LocalDateTime createdAt; // Tradotto da dataCreazione
 
-    // Relazione speculare a cascata per vedere le voci dal report
     @OneToMany(mappedBy = "expenseReport", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ExpenseItem> items;
 
     @PrePersist
     protected void onCreate() {
-        this.dataCreazione = LocalDateTime.now();
-        this.stato = ReportStatus.PENDING;
+        this.createdAt = LocalDateTime.now();
+        this.status = ReportStatus.PENDING;
     }
 }

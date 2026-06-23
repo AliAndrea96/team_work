@@ -1,6 +1,6 @@
-package com.example.team_work.service;
+package com.example.team_work.auth.service;
 
-import com.example.team_work.entity.User;
+import com.example.team_work.auth.entity.User;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm; // ⬅️ Ritornato l'import dell'algoritmo

@@ -1,4 +1,4 @@
-package com.example.team_work.entity;
+package com.example.team_work.expense.entity;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
@@ -16,13 +16,13 @@ public class ExpenseItem {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotNull(message = "La categoria è obbligatoria")
+    @NotNull(message = "Category is required")
     @Enumerated(EnumType.STRING)
-    private ItemCategory categoria;
+    private ItemCategory category; // Tradotto da categoria
 
-    @NotNull(message = "L'importo è obbligatorio")
-    @Min(value = 0, message = "L'importo non può essere negativo")
-    private Double importo;
+    @NotNull(message = "Amount is required")
+    @Min(value = 0, message = "Amount cannot be negative")
+    private Double amount; // Tradotto da importo
 
     @ManyToOne
     @JoinColumn(name = "expense_report_id")

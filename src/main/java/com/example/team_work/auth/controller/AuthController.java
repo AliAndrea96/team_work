@@ -1,7 +1,7 @@
-package com.example.team_work.controller;
+package com.example.team_work.auth.controller;
 
-import com.example.team_work.entity.User;
-import com.example.team_work.service.AuthService;
+import com.example.team_work.auth.dto.UserRegisterDto;
+import com.example.team_work.auth.service.AuthService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -17,8 +17,8 @@ public class AuthController {
     private final AuthService authService;
 
     @PostMapping("/register")
-    public ResponseEntity<String> register(@Valid @RequestBody User user) {
-        String result = authService.register(user);
+    public ResponseEntity<String> register(@Valid @RequestBody UserRegisterDto registerDto) {
+        String result = authService.register(registerDto);
         return ResponseEntity.ok(result);
     }
 

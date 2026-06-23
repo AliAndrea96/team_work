@@ -1,4 +1,4 @@
-package com.example.team_work.entity;
+package com.example.team_work.auth.entity;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;

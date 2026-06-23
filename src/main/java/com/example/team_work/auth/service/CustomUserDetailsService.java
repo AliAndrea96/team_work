@@ -1,7 +1,7 @@
-package com.example.team_work.service;
+package com.example.team_work.auth.service;
 
-import com.example.team_work.entity.User;
-import com.example.team_work.repository.UserRepository;
+import com.example.team_work.auth.entity.User;
+import com.example.team_work.auth.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;

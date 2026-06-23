@@ -1,9 +1,10 @@
-package com.example.team_work.controller;
+package com.example.team_work.expense.controller;
 
-import com.example.team_work.entity.ExpenseItem;
-import com.example.team_work.entity.ExpenseReport;
-import com.example.team_work.entity.ReportStatus;
-import com.example.team_work.service.ExpenseReportService;
+import com.example.team_work.expense.dto.ExpenseReportDto;
+import com.example.team_work.expense.entity.ExpenseItem;
+import com.example.team_work.expense.entity.ExpenseReport;
+import com.example.team_work.expense.entity.ReportStatus;
+import com.example.team_work.expense.service.ExpenseReportService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -22,8 +23,12 @@ public class ExpenseReportController {
 
     @PostMapping
     public ResponseEntity<ExpenseReport> createReport(
-            @Valid @RequestBody ExpenseReport report,
+            @Valid @RequestBody ExpenseReportDto reportDto,
             Principal principal) {
+
+        ExpenseReport report = new ExpenseReport();
+
+        report.setTitle(reportDto.getTitoloTrasferta());
 
         ExpenseReport savedReport = expenseReportService.createReport(report, principal.getName());
         return ResponseEntity.ok(savedReport);
@@ -44,17 +49,17 @@ public class ExpenseReportController {
     @PreAuthorize("hasRole('MANAGER')")
     public ResponseEntity<Void> updateReportStatus(
             @PathVariable Long reportId,
-            @RequestParam ReportStatus nuovoStato) {
+            @RequestParam ReportStatus newStatus) {
 
-        expenseReportService.updateReportStatus(reportId, nuovoStato);
+        expenseReportService.updateReportStatus(reportId, newStatus);
         return ResponseEntity.ok().build();
     }
 
     @GetMapping("/pending-high-amount")
     public ResponseEntity<List<ExpenseReport>> getHighAmountPendingReports(
-                                                                            @RequestParam Double soglia) {
+            @RequestParam Double threshold) {
 
-        List<ExpenseReport> reports = expenseReportService.getHighAmountPendingReports(soglia);
+        List<ExpenseReport> reports = expenseReportService.getHighAmountPendingReports(threshold);
         return ResponseEntity.ok(reports);
     }
 }

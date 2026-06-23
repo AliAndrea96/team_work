@@ -1,4 +1,4 @@
-package com.example.team_work.entity;
+package com.example.team_work.expense.entity;
 
 public enum ItemCategory {
     VITTO,

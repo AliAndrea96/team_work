@@ -1,7 +1,7 @@
-package com.example.team_work.config;
+package com.example.team_work.auth.config;
 
-import com.example.team_work.service.JwtService;
-import com.example.team_work.service.CustomUserDetailsService;
+import com.example.team_work.auth.service.JwtService;
+import com.example.team_work.auth.service.CustomUserDetailsService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
