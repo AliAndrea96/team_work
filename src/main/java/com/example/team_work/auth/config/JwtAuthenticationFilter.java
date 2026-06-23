@@ -46,16 +46,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
             UserDetails userDetails = this.userDetailsService.loadUserByUsername(username);
 
-            // 🔓 Rendiamo il controllo sicuro saltando il metodo isTokenValid se genera conflitti
-            if (userDetails != null) {
+            // 🔐 Controllo formale del token ripristinato e ripulito dai duplicati
+            if (jwtService.isTokenValid(jwt, userDetails.getUsername())) {
                 UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
                         userDetails,
                         null,
                         userDetails.getAuthorities()
                 );
                 authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-
-                // Salva l'utente autenticato nel contesto di Spring Security
                 SecurityContextHolder.getContext().setAuthentication(authToken);
             }
         }

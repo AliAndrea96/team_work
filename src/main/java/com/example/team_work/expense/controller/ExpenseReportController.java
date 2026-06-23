@@ -1,6 +1,7 @@
 package com.example.team_work.expense.controller;
 
 import com.example.team_work.expense.dto.ExpenseReportDto;
+import com.example.team_work.expense.dto.ExpenseItemDto;
 import com.example.team_work.expense.entity.ExpenseItem;
 import com.example.team_work.expense.entity.ExpenseReport;
 import com.example.team_work.expense.entity.ReportStatus;
@@ -22,30 +23,37 @@ public class ExpenseReportController {
 
     private final ExpenseReportService expenseReportService;
 
+    // 📤 Crea un nuovo Report di Trasferta
     @PostMapping
     public ResponseEntity<ExpenseReport> createReport(
             @Valid @RequestBody ExpenseReportDto reportDto,
             Principal principal) {
 
         ExpenseReport report = new ExpenseReport();
-
         report.setTitle(reportDto.getTitoloTrasferta());
 
         ExpenseReport savedReport = expenseReportService.createReport(report, principal.getName());
         return ResponseEntity.ok(savedReport);
     }
 
+    // ➕ Aggiunge un Elemento di Costo alla Trasferta (AddExpenseItem)
     @PostMapping("/{reportId}/items")
-    @PreAuthorize("@expenseReportService.isOwner(#reportId, principal.username)")
+    @PreAuthorize("@expenseService.isOwner(#reportId, principal.username)") // 🟢 Ripristinato: corretto per il tipo User di Spring Security
     public ResponseEntity<ExpenseItem> addItemToReport(
             @PathVariable Long reportId,
-            @Valid @RequestBody ExpenseItem item,
+            @Valid @RequestBody ExpenseItemDto itemDto,
             Principal principal) {
+
+        // Conversione esplicita dal DTO all'Entity JPA con campi inglesi
+        ExpenseItem item = new ExpenseItem();
+        item.setCategory(itemDto.getCategoria());
+        item.setAmount(itemDto.getImporto());
 
         ExpenseItem savedItem = expenseReportService.addItemToReport(reportId, item, principal.getName());
         return ResponseEntity.ok(savedItem);
     }
 
+    // 🔄 Modifica lo Stato del Report (Solo ROLE_MANAGER)
     @PutMapping("/{reportId}/status")
     @PreAuthorize("hasRole('MANAGER')")
     public ResponseEntity<Void> updateReportStatus(
@@ -56,6 +64,7 @@ public class ExpenseReportController {
         return ResponseEntity.ok().build();
     }
 
+    // 🔍 Filtra i Report PENDING sopra una determinata soglia (Query JPQL)
     @GetMapping("/pending-high-amount")
     public ResponseEntity<List<ExpenseReport>> getHighAmountPendingReports(
             @RequestParam Double threshold) {
@@ -64,7 +73,7 @@ public class ExpenseReportController {
         return ResponseEntity.ok(reports);
     }
 
-    // 📥 Endpoint di test con stampa diagnostica nel terminale (Doppione rimosso!)
+    // 📥 Recupera tutti i Report dell'utente connesso
     @GetMapping
     public ResponseEntity<List<ExpenseReport>> getAllMyReports(Principal principal) {
         System.out.println("--- DIAGNOSTICA BACKEND ---");
